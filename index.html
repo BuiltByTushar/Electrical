@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Electrical Engineering — Complete Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --parchment: #F5EDD8;
+    --parchment-dark: #EDE0C4;
+    --parchment-deep: #E2D0A8;
+    --crimson: #8B1A1A;
+    --teal: #1A5C5C;
+    --blue: #1A3A6B;
+    --sepia: #3D2B1A;
+    --sepia-mid: #5C4033;
+    --sepia-light: #8B6E5A;
+    --ink: #2A1F14;
+    --rule-line: rgba(139,100,60,0.16);
+    --hole: #D4C4A0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #C0A882;
+    font-family: 'Lora', Georgia, serif;
+    color: var(--sepia);
+    min-height: 100vh;
+  }
+ 
+  /* HEADER */
+  .site-header {
+    background: var(--parchment);
+    border-bottom: 3px solid var(--crimson);
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(60,30,10,0.28);
+  }
+  .site-header::before { content:''; position:absolute; left:0; top:0; bottom:0; width:7px; background:var(--crimson); }
+  .site-header::after  { content:''; position:absolute; right:0; top:0; bottom:0; width:7px; background:var(--teal); }
+  .header-inner { max-width:1100px; margin:0 auto; text-align:center; }
+  .header-sub { font-family:'Lora',serif; color:var(--sepia-light); font-size:0.8rem; letter-spacing:0.22em; text-transform:uppercase; margin-bottom:0.6rem; }
+  .site-title { font-family:'IM Fell English',serif; font-size:clamp(1.8rem,4.5vw,3.2rem); color:var(--ink); line-height:1.15; }
+  .site-title em { color:var(--crimson); font-style:italic; }
+  .site-tagline { font-family:'Lora',serif; font-style:italic; color:var(--sepia-mid); margin-top:0.4rem; font-size:0.95rem; }
+  .deco-rule { display:flex; align-items:center; gap:0.8rem; max-width:480px; margin:1rem auto 0; }
+  .deco-rule hr { flex:1; border:none; border-top:1px solid var(--sepia-light); opacity:0.5; }
+  .deco-rule span { color:var(--sepia-light); font-size:0.9rem; }
+ 
+  /* TAB NAV */
+  .tab-bar { max-width:1100px; margin:1.8rem auto 0; padding:0 1rem; display:flex; align-items:flex-end; gap:3px; }
+  .tab-btn {
+    font-family:'Lora',serif; font-size:0.8rem; font-weight:600; letter-spacing:0.04em;
+    color:var(--sepia-mid); background:var(--parchment-deep);
+    border:2px solid rgba(139,100,60,0.45); border-bottom:none;
+    padding:0.55rem 1.1rem; cursor:pointer; border-radius:7px 7px 0 0;
+    transition:all .2s; position:relative; top:2px;
+  }
+  .tab-btn:hover { background:var(--parchment); color:var(--ink); }
+  .tab-btn.active { background:var(--parchment); color:var(--crimson); border-color:var(--sepia-mid); z-index:2; font-weight:700; }
+  .tab-btn .tnum { font-family:'IM Fell English',serif; font-style:italic; font-size:1rem; color:var(--crimson); margin-right:0.25em; }
+ 
+  /* PANELS */
+  .main-wrap { max-width:1100px; margin:0 auto 4rem; padding:0 1rem; }
+  .paper-panel {
+    display:none; background:var(--parchment); border:2px solid var(--sepia-mid);
+    border-radius:0 8px 8px 8px; overflow:hidden;
+    box-shadow:5px 8px 32px rgba(60,30,10,0.22); position:relative;
+  }
+  .paper-panel.active { display:block; }
+  /* Ruled lines */
+  .paper-panel::before {
+    content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(to bottom,transparent,transparent 27px,var(--rule-line) 27px,var(--rule-line) 28px);
+  }
+  .panel-inner { position:relative; z-index:1; }
+ 
+  /* PAPER HEADING */
+  .paper-heading {
+    display:flex; align-items:center; gap:1.2rem;
+    padding:1.4rem 2rem 1rem;
+    border-bottom:2px solid var(--parchment-deep);
+    background:linear-gradient(to bottom,rgba(255,255,255,0.25),transparent);
+  }
+  .paper-badge {
+    background:var(--crimson); color:var(--parchment);
+    font-family:'IM Fell English',serif; font-size:1.4rem;
+    width:58px; height:58px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 3px 12px rgba(139,26,26,0.4); border:3px solid var(--parchment-deep);
+  }
+  .paper-meta h2 { font-family:'IM Fell English',serif; font-size:1.45rem; color:var(--ink); }
+  .paper-meta p { font-family:'Lora',serif; font-style:italic; color:var(--sepia-mid); font-size:0.85rem; margin-top:0.15rem; }
+ 
+  /* SECTION HEADING */
+  .sec-head {
+    font-family:'IM Fell English',serif; font-size:1.25rem; color:var(--ink);
+    padding:1.2rem 2rem 0.5rem; border-bottom:1px solid var(--rule-line);
+    display:flex; align-items:center; gap:0.5rem;
+  }
+  .sec-sym { color:var(--teal); font-size:1.4rem; font-style:normal; }
+  .sec-badge {
+    margin-left:auto; font-family:'Courier Prime',monospace; font-size:0.72rem;
+    color:var(--teal); background:rgba(26,92,92,0.1);
+    border:1px solid rgba(26,92,92,0.3); padding:0.1em 0.5em; border-radius:3px;
+  }
+ 
+  /* QUESTION CARD */
+  .q-card {
+    margin:1.1rem 1.5rem; background:rgba(255,255,255,0.22);
+    border:1.5px solid rgba(139,100,60,0.22); border-radius:6px; position:relative;
+  }
+  /* Red margin line */
+  .q-card::before { content:''; position:absolute; left:44px; top:0; bottom:0; width:1.5px; background:rgba(139,26,26,0.28); z-index:2; }
+  /* Hole punches */
+  .hp { position:absolute; left:14px; width:18px; height:18px; border-radius:50%; background:var(--hole); border:1.5px solid rgba(139,100,60,0.3); box-shadow:inset 0 1px 3px rgba(0,0,0,0.12); z-index:3; }
+  .hp.t { top:12px; } .hp.m { top:50%; transform:translateY(-50%); } .hp.b { bottom:12px; }
+ 
+  .q-hdr { display:flex; align-items:center; padding:0.75rem 1rem 0.75rem 58px; cursor:pointer; border-radius:6px 6px 0 0; transition:background .2s; user-select:none; gap:0.7rem; }
+  .q-hdr:hover { background:rgba(245,237,216,0.6); }
+  .q-num { font-family:'IM Fell English',serif; font-size:1.2rem; font-style:italic; color:var(--crimson); min-width:2.8rem; }
+  .q-title { font-family:'Lora',serif; font-size:0.9rem; color:var(--ink); font-weight:600; flex:1; }
+  .q-marks { font-family:'Courier Prime',monospace; font-size:0.72rem; color:var(--teal); background:rgba(26,92,92,0.09); border:1px solid rgba(26,92,92,0.22); padding:0.12em 0.45em; border-radius:3px; white-space:nowrap; }
+  .q-tog { color:var(--sepia-light); font-size:0.72rem; transition:transform .3s; flex-shrink:0; }
+  .q-tog.open { transform:rotate(90deg); }
+ 
+  .q-body { display:none; padding:0.5rem 1rem 1.2rem 58px; border-top:1px dashed rgba(139,100,60,0.18); }
+  .q-body.open { display:block; }
+ 
+  /* SUB-Q */
+  .sub-q { margin:0.7rem 0; }
+  .sub-hdr { display:flex; align-items:center; gap:0.5rem; cursor:pointer; padding:0.35rem 0.4rem; border-radius:4px; transition:background .18s; user-select:none; }
+  .sub-hdr:hover { background:rgba(245,237,216,0.75); }
+  .sub-tog { color:var(--teal); font-size:0.68rem; transition:transform .25s; }
+  .sub-tog.open { transform:rotate(90deg); }
+  .sub-lbl { font-family:'Lora',serif; font-weight:700; font-size:0.78rem; color:var(--teal); min-width:1.7rem; text-transform:uppercase; letter-spacing:0.05em; }
+  .sub-title { font-family:'Lora',serif; font-size:0.85rem; font-style:italic; color:var(--sepia-mid); }
+  .sub-body { display:none; padding:0.4rem 0.4rem 0.4rem 1.9rem; }
+  .sub-body.open { display:block; }
+ 
+  /* ANSWER BOX */
+  .abox { border-left:4px solid var(--teal); background:rgba(26,92,92,0.04); padding:0.75rem 1rem; margin:0.5rem 0; border-radius:0 4px 4px 0; }
+ 
+  /* FORMULA BLOCK */
+  .fbox { background:rgba(26,58,107,0.05); border:1.5px solid rgba(26,58,107,0.18); border-radius:5px; padding:0.75rem 1.1rem; margin:0.55rem 0; font-family:'Courier Prime',monospace; color:var(--blue); font-size:0.9rem; overflow-x:auto; }
+  .flbl { font-family:'Lora',serif; font-size:0.68rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.1em; font-weight:600; margin-bottom:0.28rem; border-bottom:1px solid rgba(26,92,92,0.18); padding-bottom:0.18rem; }
+ 
+  /* MARGIN NOTE */
+  .mnote { background:rgba(255,230,100,0.32); border:1.5px solid rgba(180,140,30,0.32); border-radius:4px; padding:0.55rem 0.8rem 0.55rem 2.1rem; margin:0.55rem 0; font-family:'Lora',serif; font-style:italic; font-size:0.83rem; color:var(--sepia-mid); position:relative; }
+  .mnote::before { content:'✏️'; position:absolute; left:0.45rem; top:0.45rem; font-size:0.82rem; }
+ 
+  /* TABLE */
+  .stbl { width:100%; border-collapse:collapse; margin:0.7rem 0; font-family:'Lora',serif; font-size:0.82rem; }
+  .stbl th { background:var(--teal); color:var(--parchment); padding:0.38rem 0.65rem; text-align:left; font-family:'IM Fell English',serif; font-size:0.88rem; font-weight:normal; }
+  .stbl td { padding:0.38rem 0.65rem; border-bottom:1px solid rgba(139,100,60,0.16); vertical-align:top; }
+  .stbl tr:nth-child(even) td { background:rgba(26,92,92,0.04); }
+ 
+  /* TEXT */
+  p { margin:0.38rem 0; font-size:0.88rem; line-height:1.7; }
+  ul,ol { margin:0.28rem 0 0.28rem 1.4rem; font-size:0.88rem; line-height:1.7; }
+  li { margin:0.12rem 0; }
+  strong { color:var(--ink); }
+  code { font-family:'Courier Prime',monospace; background:rgba(26,58,107,0.07); color:var(--blue); padding:0.08em 0.3em; border-radius:3px; font-size:0.86em; }
+  .cr { color:var(--crimson); font-weight:700; }
+  .tl { color:var(--teal); }
+  .bl { color:var(--blue); }
+ 
+  /* FOOTER */
+  .site-footer { text-align:center; padding:1.4rem; font-family:'IM Fell English',serif; font-style:italic; color:var(--sepia-light); font-size:0.82rem; letter-spacing:0.05em; }
+  .site-footer hr { max-width:500px; margin:0 auto 0.8rem; border:none; border-top:1px solid rgba(139,100,60,0.25); }
+ 
+  ::-webkit-scrollbar { width:7px; }
+  ::-webkit-scrollbar-track { background:var(--parchment-dark); }
+  ::-webkit-scrollbar-thumb { background:var(--sepia-light); border-radius:4px; }
+ 
+  @media(max-width:600px){
+    .tab-btn{padding:0.4rem 0.65rem;font-size:0.72rem;}
+    .q-card{margin:0.8rem 0.4rem;}
+    .q-body{padding-left:48px;}
+  }
+</style>
+</head>
+<body>
+ 
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-sub">Sub Code: BEE110 &nbsp;·&nbsp; B.Tech. (4 Credits) &nbsp;·&nbsp; Even Semester 2025–26 &nbsp;·&nbsp; Max Marks: 50</div>
+    <h1 class="site-title">Basic <em>Electrical</em> Engineering<br>
+      <span style="font-size:0.58em;color:var(--sepia-mid);font-family:'Lora',serif;font-style:italic;">Complete Solutions Compendium</span>
+    </h1>
+    <p class="site-tagline">Manuscript Edition — Three Examination Papers</p>
+    <div class="deco-rule"><hr><span>✦</span><hr><span>◆</span><hr><span>✦</span><hr></div>
+  </div>
+</header>
+ 
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab(0)"><span class="tnum">I.</span> BEE110 Exam</button>
+  <button class="tab-btn" onclick="switchTab(1)"><span class="tnum">II.</span> AC &amp; Transformers</button>
+  <button class="tab-btn" onclick="switchTab(2)"><span class="tnum">III.</span> Circuit Theory</button>
+</div>
+ 
+<div class="main-wrap">
+ 
+<!-- ═══════════ PAPER I ═══════════ -->
+<div class="paper-panel active" id="p0">
+<div class="panel-inner">
+ 
+<div class="paper-heading">
+  <div class="paper-badge">I</div>
+  <div class="paper-meta">
+    <h2>BEE110 — Units I &amp; II</h2>
+    <p>Q1: Any five parts (2 marks each) &nbsp;·&nbsp; Q2–Q5: Any two parts (5 marks each)</p>
+  </div>
+</div>
+ 
+<!-- §1 Q1 -->
+<div class="sec-head"><span class="sec-sym">§</span>1 &nbsp; Question 1 — Attempt Any Five Parts<span class="sec-badge">2 × 5 = 10 marks</span></div>
+ 
+<!-- Q1a -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q1(a)</span>
+    <span class="q-title">Maximum Power Transfer Theorem — State &amp; Prove Condition</span>
+    <span class="q-marks">2 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Statement:</strong> Maximum power is transferred from a source to a load when the load resistance equals the Thevenin resistance of the source network: <code>R_L = R_s</code>.</p>
+      <div class="fbox">
+        <div class="flbl">Proof — Power Delivered to Load</div>
+        $$I = \frac{E}{R_s + R_L}, \qquad P_L = I^2 R_L = \frac{E^2 R_L}{(R_s+R_L)^2}$$
+      </div>
+      <p>Set $dP_L/dR_L = 0$:</p>
+      <div class="fbox">
+        $$(R_s+R_L)^2 - 2R_L(R_s+R_L) = 0 \implies R_s = R_L$$
+        $$\boxed{R_L = R_s} \qquad P_{max} = \frac{E^2}{4R_s}$$
+      </div>
+      <div class="mnote">At maximum power transfer, efficiency = 50%. Half the power is dissipated in the source resistance $R_s$.</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q1b -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q1(b)</span>
+    <span class="q-title">Line Voltage vs Phase Voltage in 3-Phase Balanced Star System &amp; Total Power</span>
+    <span class="q-marks">2 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <div class="fbox">
+        <div class="flbl">Key Relationship</div>
+        $$\boxed{V_L = \sqrt{3}\,V_{ph}} \qquad I_L = I_{ph}$$
+      </div>
+      <p><strong>Derivation:</strong> $V_{AB} = V_{AN} - V_{BN}$, with phases 120° apart:</p>
+      <div class="fbox">
+        $$|V_{AB}| = \sqrt{V_{ph}^2+V_{ph}^2+2V_{ph}^2\cos60°} = \sqrt{3}\,V_{ph}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">Total Three-Phase Power</div>
+        $$P_{total} = 3\,V_{ph}I_{ph}\cos\phi = \sqrt{3}\,V_L I_L\cos\phi$$
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q1c -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q1(c)</span>
+    <span class="q-title">3-Phase Delta Load: 120 kW, 200 A, 400 V, 50 Hz — Find Parameters &amp; Star Power</span>
+    <span class="q-marks">2 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">Part a</span>
+        <span class="sub-title">Parameters of each phase (delta connection)</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <div class="fbox">
+            $$V_{ph}=V_L=400\text{ V},\quad I_{ph}=I_L/\sqrt{3}=200/1.732=115.47\text{ A}$$
+            $$\cos\phi = \frac{P}{\sqrt{3}V_LI_L} = \frac{120{,}000}{1.732\times400\times200} = \mathbf{0.866\text{ lag}}\;(\phi=30°)$$
+            $$Z_{ph}=V_{ph}/I_{ph}=3.464\,\Omega$$
+            $$\boxed{R_{ph}=Z_{ph}\cos\phi=3\,\Omega} \qquad \boxed{X_{ph}=Z_{ph}\sin\phi=1.732\,\Omega}$$
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">Part b</span>
+        <span class="sub-title">Power when same impedances connected in star</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <div class="fbox">
+            $$V_{ph(Y)}=400/\sqrt{3}=231\text{ V},\quad I_{ph(Y)}=231/3.464=66.74\text{ A}$$
+            $$\boxed{P_{star}=3\times(66.74)^2\times3=40\text{ kW}=P_\Delta/3}$$
+          </div>
+          <div class="mnote">Star connection draws one-third the power of delta with the same impedances.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q1d -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q1(d)</span>
+    <span class="q-title">Resonance Frequencies, Half-Power Frequencies &amp; Bandwidth of Series Circuit</span>
+    <span class="q-marks">2 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <div class="fbox">
+        <div class="flbl">Resonant Frequency</div>
+        $$f_0 = \frac{1}{2\pi\sqrt{LC}} \quad\text{(at resonance: }X_L=X_C,\; Z=R_{\min},\; I=I_{\max}\text{)}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">Half-Power Frequencies (–3 dB, current = $I_{max}/\sqrt{2}$)</div>
+        $$f_1 = \frac{1}{2\pi}\!\left[-\frac{R}{2L}+\sqrt{\!\left(\frac{R}{2L}\right)^{\!2}+\frac{1}{LC}}\right], \quad f_2 = \frac{1}{2\pi}\!\left[\frac{R}{2L}+\sqrt{\!\left(\frac{R}{2L}\right)^{\!2}+\frac{1}{LC}}\right]$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">Bandwidth</div>
+        $$\boxed{BW = f_2-f_1 = \frac{R}{2\pi L}} \qquad Q = \frac{f_0}{BW}$$
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q1e -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q1(e)</span>
+    <span class="q-title">Series RLC: R=12 Ω, L=0.2 H, C=10 μF — Resonant Frequency &amp; Q-Factor</span>
+    <span class="q-marks">2 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(i)</span>
+        <span class="sub-title">Resonant frequency $f_0$</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <div class="fbox">
+            $$f_0=\frac{1}{2\pi\sqrt{0.2\times10\times10^{-6}}}=\frac{1}{2\pi\times1.414\times10^{-3}}=\boxed{112.54\text{ Hz}}$$
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(ii)</span>
+        <span class="sub-title">Q-Factor of the circuit</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <div class="fbox">
+            $$Q=\frac{1}{R}\sqrt{\frac{L}{C}}=\frac{1}{12}\sqrt{\frac{0.2}{10\times10^{-6}}}=\frac{\sqrt{20000}}{12}=\frac{141.42}{12}=\boxed{11.78}$$
+          </div>
+          <div class="mnote">High Q means narrow bandwidth and sharp resonance. $BW = f_0/Q = 112.54/11.78 \approx 9.55$ Hz.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q1f -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q1(f)</span>
+    <span class="q-title">Define KCL &amp; KVL with Suitable Examples</span>
+    <span class="q-marks">2 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong class="tl">KCL (Kirchhoff's Current Law):</strong> "The algebraic sum of all currents at any node is zero."</p>
+      <div class="fbox">$$\textstyle\sum I_{in}=\sum I_{out} \quad\Rightarrow\quad 3+5=I_3 \implies I_3=8\text{ A (example)}$$</div>
+      <p style="margin-top:0.6rem"><strong class="tl">KVL (Kirchhoff's Voltage Law):</strong> "The algebraic sum of all EMFs and voltage drops around any closed loop is zero."</p>
+      <div class="fbox">$$E - IR_1 - IR_2 = 0 \implies \boxed{I = \frac{E}{R_1+R_2}}$$</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q1g -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q1(g)</span>
+    <span class="q-title">Superposition Theorem with Limitations</span>
+    <span class="q-marks">2 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Statement:</strong> In a linear bilateral network with multiple independent sources, the response (current/voltage) in any element equals the algebraic sum of responses due to each independent source acting alone — all other sources replaced by internal resistances.</p>
+      <div class="mnote">Voltage sources → short circuit; Current sources → open circuit when deactivated.</div>
+      <p><strong>Limitations:</strong></p>
+      <ol>
+        <li>Valid only for <strong>linear networks</strong></li>
+        <li>Cannot directly calculate <strong>power</strong> ($P=I^2R$ is nonlinear)</li>
+        <li>Not applicable to non-linear elements (diodes, transistors)</li>
+        <li>Dependent sources cannot be deactivated independently</li>
+      </ol>
+    </div>
+  </div>
+</div>
+ 
+<!-- §2 Q2 -->
+<div class="sec-head"><span class="sec-sym">§</span>2 &nbsp; Question 2 — Moving Iron &amp; Dynamometer Instruments<span class="sec-badge">5 × 2 = 10 marks</span></div>
+ 
+<!-- Q2a -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q2(a)</span>
+    <span class="q-title">Moving-Iron Instrument — Construction &amp; Working with Neat Diagram</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Construction (Repulsion Type):</strong></p>
+      <ul>
+        <li><strong>Fixed coil:</strong> Few turns (ammeter) / many turns (voltmeter), carries measured current</li>
+        <li><strong>Two iron vanes:</strong> One fixed to coil, one movable on spindle — both magnetised identically</li>
+        <li><strong>Spindle &amp; pointer:</strong> Attached to movable vane, moves over calibrated scale</li>
+        <li><strong>Control:</strong> Hair spring (restoring torque) or gravity control</li>
+        <li><strong>Damping:</strong> Air friction — aluminium vane in a closed sector-shaped chamber</li>
+      </ul>
+      <p style="margin-top:0.7rem"><strong>Working Principle:</strong></p>
+      <p>Current through fixed coil magnetises both iron vanes with the <em>same polarity</em>. Like poles repel → movable vane rotates → pointer deflects.</p>
+      <div class="fbox">
+        $$T_d \propto I^2 \implies \theta \propto I^2 \quad\text{(non-uniform/squared scale)}$$
+        <p style="font-family:'Lora',serif;font-size:0.82rem;color:var(--sepia-mid);margin-top:0.4rem">Pointer rests where $T_d = T_c$ (spring control torque)</p>
+      </div>
+      <table class="stbl">
+        <tr><th>Advantages</th><th>Disadvantages</th></tr>
+        <tr><td>Works on both AC &amp; DC</td><td>Non-uniform scale (cramped at low end)</td></tr>
+        <tr><td>Robust, cheap, withstands overloads</td><td>Affected by stray magnetic fields</td></tr>
+        <tr><td>Simple construction</td><td>Higher power consumption</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q2b -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q2(b)</span>
+    <span class="q-title">Errors in Instruments: X_m=9.85 m, X_t=10.00 m — Absolute, Relative &amp; % Error</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Types of Errors:</strong> (1) Gross errors — human mistakes, (2) Systematic — instrument/environmental, (3) Random — unpredictable statistical</p>
+      <div class="fbox">
+        <div class="flbl">Numerical Solution</div>
+        $$\textbf{(i) Absolute Error:}\quad \Delta X = X_t - X_m = 10.00-9.85 = \boxed{+0.15\text{ m}}$$
+        $$\textbf{(ii) Relative Error:}\quad \varepsilon_r = \frac{\Delta X}{X_t} = \frac{0.15}{10.00} = \boxed{0.015}$$
+        $$\textbf{(iii) Percentage Error:}\quad \varepsilon_\% = \varepsilon_r\times100 = \boxed{1.5\%}$$
+      </div>
+      <div class="mnote">The measured value is less than the true value by 1.5%, indicating the instrument reads low (negative systematic error).</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q2c -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q2(c)</span>
+    <span class="q-title">Dynamometer Instrument — Construction &amp; Working with Neat Diagram</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Construction:</strong></p>
+      <ul>
+        <li><strong>Fixed coils (2):</strong> Connected in series/parallel; provide magnetic field; carry current proportional to load</li>
+        <li><strong>Moving coil:</strong> Pivoted between fixed coils; connected through phosphor-bronze spiral springs</li>
+        <li><strong>Control:</strong> Spiral spring provides restoring torque and current path</li>
+        <li><strong>Damping:</strong> Air friction with aluminium vane in sector-shaped box</li>
+        <li><strong>Scale:</strong> Uniform for wattmeter; non-uniform for ammeter/voltmeter</li>
+      </ul>
+      <p style="margin-top:0.65rem"><strong>Working:</strong></p>
+      <div class="fbox">
+        $$T_d = I_1\cdot I_2\cdot\frac{dM}{d\theta}$$
+        <p style="font-family:'Lora',serif;font-size:0.82rem;color:var(--sepia-mid);margin-top:0.35rem">
+          As wattmeter: $I_1=$ load current, $I_2\propto V$ &nbsp;→&nbsp; $T_d\propto VI\cos\phi=P$
+        </p>
+      </div>
+      <div class="mnote">Applications: Precision wattmeter, power factor meter, frequency meter. Highly accurate on both AC &amp; DC.</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- §3 Q3 -->
+<div class="sec-head"><span class="sec-sym">§</span>3 &nbsp; Question 3 — PMMC &amp; Shunt Resistance<span class="sec-badge">5 × 2 = 10 marks</span></div>
+ 
+<!-- Q3a -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q3(a)</span>
+    <span class="q-title">PMMC Instrument — Construction &amp; Working Principle</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Construction:</strong></p>
+      <ul>
+        <li><strong>Permanent magnet:</strong> Strong uniform radial field (Alnico magnets with shaped pole pieces)</li>
+        <li><strong>Moving coil:</strong> Rectangular fine-wire coil wound on aluminium former, pivoted in air gap</li>
+        <li><strong>Soft iron core:</strong> Cylindrical core inside coil creates uniform radial field; ensures linear deflection</li>
+        <li><strong>Control springs:</strong> Two hair springs — provide restoring torque and serve as current entry/exit</li>
+        <li><strong>Damping:</strong> Eddy currents induced in aluminium former oppose motion (natural damping)</li>
+        <li><strong>Pointer &amp; scale:</strong> Lightweight balanced pointer; uniform linear scale</li>
+      </ul>
+      <p style="margin-top:0.65rem"><strong>Working:</strong></p>
+      <div class="fbox">
+        $$F = BIL \text{ on each conductor} \implies T_d = BINA$$
+        $$\text{Equilibrium: }T_d = T_c \implies BINA = K\theta \implies \boxed{\theta = \frac{BINA}{K}\propto I}$$
+      </div>
+      <p><strong>Result:</strong> Deflection is directly proportional to current → perfectly <strong>uniform (linear) scale</strong>.</p>
+      <table class="stbl">
+        <tr><th>Merits</th><th>Demerits</th></tr>
+        <tr><td>Highest accuracy, uniform scale</td><td>DC only (polarity sensitive)</td></tr>
+        <tr><td>Sensitive, low power consumption</td><td>Delicate, relatively expensive</td></tr>
+        <tr><td>No hysteresis error</td><td>Affected by temperature</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q3b -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q3(b)</span>
+    <span class="q-title">Shunt Resistance: R_m=50 Ω, I_fsd=10 mA, Extend Range to 1 A</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p>A shunt (low resistance in parallel) bypasses excess current, allowing measurement of larger currents.</p>
+      <div class="fbox">
+        <div class="flbl">Step-by-Step Solution</div>
+        $$I_{sh} = I - I_m = 1 - 0.01 = 0.99\text{ A (current through shunt)}$$
+        $$V_m = I_m\times R_m = 0.01\times50 = 0.5\text{ V (voltage across meter = voltage across shunt)}$$
+        $$\boxed{R_{sh} = \frac{V_m}{I_{sh}} = \frac{0.5}{0.99} = 0.5051\,\Omega}$$
+      </div>
+      <div class="mnote">Verification using multiplying factor: $m = I/I_m = 100$, so $R_{sh} = R_m/(m-1) = 50/99 = 0.505\,\Omega$ ✓</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q3c -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q3(c)</span>
+    <span class="q-title">Torque Equation: (a) Deflecting (b) Controlling (c) Damping</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(a)</span>
+        <span class="sub-title">Deflecting Torque $T_d$</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p>Produced by the electrical quantity being measured. Causes pointer to deflect from zero position.</p>
+          <div class="fbox">
+            $$T_d^{PMMC}=BINA \qquad T_d^{MI}=\tfrac{1}{2}I^2\tfrac{dL}{d\theta} \qquad T_d^{Dyn}=I_1 I_2\tfrac{dM}{d\theta}$$
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(b)</span>
+        <span class="sub-title">Controlling Torque $T_c$</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p>Opposes deflecting torque. Brings pointer to a <em>definite position</em> proportional to the measured value.</p>
+          <div class="fbox">
+            $$\text{Spring: }T_c=K\theta \qquad \text{Gravity: }T_c=Wd\sin\theta$$
+            $$\text{Equilibrium: }T_d = T_c$$
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(c)</span>
+        <span class="sub-title">Damping Torque $T_{damp}$</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p>Acts <strong>only during motion</strong>. Reduces oscillations; brings pointer quickly to final steady position. Does NOT affect final deflection value.</p>
+          <ul>
+            <li><strong>Air friction:</strong> Aluminium vane moving in enclosed air chamber</li>
+            <li><strong>Eddy current:</strong> Currents induced in aluminium former oppose motion (PMMC)</li>
+            <li><strong>Fluid friction:</strong> Used in electrometers and some special instruments</li>
+          </ul>
+          <div class="mnote">Critically damped instruments reach steady state fastest without overshoot. Underdamped → oscillates. Overdamped → sluggish response.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- §4 Q4 -->
+<div class="sec-head"><span class="sec-sym">§</span>4 &nbsp; Question 4 — Transformers (Unit IV)<span class="sec-badge">5 × 2 = 10 marks</span></div>
+ 
+<!-- Q4a -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q4(a)</span>
+    <span class="q-title">100 KVA Transformer Efficiency at Full Load, Half Load &amp; 75% Load</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Given:</strong> 100 KVA, 3.3kV/230V, 50Hz; η=89.5% at full load AND half load, pf=0.85 lag</p>
+      <div class="fbox">
+        <div class="flbl">Step 1 — Equations from full load &amp; half load efficiency</div>
+        $$\text{FL output}=100\times0.85=85\text{ kW} \implies P_i+P_c=\frac{85000}{0.895}-85000=9972\text{ W}\;\cdots(1)$$
+        $$\text{HL output}=42.5\text{ kW; }P_{c,HL}=P_c/4 \implies P_i+P_c/4=4986\text{ W}\;\cdots(2)$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">Step 2 — Solving simultaneously</div>
+        $$(1)-(2):\;\tfrac{3P_c}{4}=4986 \implies \boxed{P_c=6648\text{ W}},\quad\boxed{P_i=3324\text{ W}}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">Step 3 — Efficiency at 75% load, pf=0.9 leading</div>
+        $$\text{Output}=0.75\times100\times0.9=67.5\text{ kW}$$
+        $$P_{c,75\%}=(0.75)^2\times6648=3740\text{ W}$$
+        $$\boxed{\eta_{75\%}=\frac{67500}{67500+3324+3740}=\frac{67500}{74564}=90.53\%}$$
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q4b -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q4(b)</span>
+    <span class="q-title">Comparison: Electric vs Magnetic Circuit</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <table class="stbl">
+        <tr><th>Parameter</th><th>Electric Circuit</th><th>Magnetic Circuit</th></tr>
+        <tr><td>Driving force</td><td>EMF (Volts)</td><td>MMF = NI (Ampere-turns)</td></tr>
+        <tr><td>Opposition</td><td>Resistance R (Ω)</td><td>Reluctance S (AT/Wb)</td></tr>
+        <tr><td>Flow quantity</td><td>Current I (Amperes)</td><td>Flux Φ (Webers)</td></tr>
+        <tr><td>Ohm's Law analog</td><td>$I = V/R$</td><td>$\Phi = MMF/S$</td></tr>
+        <tr><td>Material property</td><td>Conductivity σ (S/m)</td><td>Permeability μ (H/m)</td></tr>
+        <tr><td>Energy</td><td>Dissipated continuously</td><td>Stored in field</td></tr>
+        <tr><td>Leakage</td><td>Easy to insulate (no leakage)</td><td>Flux leakage always present</td></tr>
+        <tr><td>Series law</td><td>$R_T=R_1+R_2$</td><td>$S_T=S_1+S_2$</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q4c -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q4(c)</span>
+    <span class="q-title">EMF Equation of Single Phase Transformer &amp; Equivalent Circuit</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p>Sinusoidal flux: $\Phi=\Phi_m\sin\omega t$ links $N_1$ primary turns:</p>
+      <div class="fbox">
+        <div class="flbl">EMF Equation Derivation</div>
+        $$e_1=-N_1\frac{d\Phi}{dt}=N_1\Phi_m\omega\cos\omega t \implies E_{1m}=N_1\omega\Phi_m=2\pi fN_1\Phi_m$$
+        $$\boxed{E_1=\frac{E_{1m}}{\sqrt{2}}=4.44\,f\,N_1\,\Phi_m} \qquad \boxed{E_2=4.44\,f\,N_2\,\Phi_m}$$
+        $$\text{Turns ratio: }\frac{E_1}{E_2}=\frac{N_1}{N_2}=a$$
+      </div>
+      <p><strong>Equivalent Circuit Parameters (referred to primary):</strong></p>
+      <ul>
+        <li>$R_0$ — Core loss resistance; $X_0$ — Magnetising reactance (shunt branch)</li>
+        <li>$R_1, X_1$ — Primary winding resistance and leakage reactance</li>
+        <li>$R_2'=a^2R_2$, $X_2'=a^2X_2$ — Secondary values referred to primary</li>
+        <li>Approximate: $R_{eq}=R_1+R_2'$, $X_{eq}=X_1+X_2'$</li>
+      </ul>
+    </div>
+  </div>
+</div>
+ 
+<!-- §5 Q5 -->
+<div class="sec-head"><span class="sec-sym">§</span>5 &nbsp; Question 5 — Transformers (Unit IV)<span class="sec-badge">5 × 2 = 10 marks</span></div>
+ 
+<!-- Q5a -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q5(a)</span>
+    <span class="q-title">Transformer: N₁=350, N₂=1050, V₁=400V, f=50Hz, A=50 cm²</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <div class="fbox">
+        <div class="flbl">(i) Maximum Flux Density in Core</div>
+        $$\Phi_m=\frac{E_1}{4.44\cdot f\cdot N_1}=\frac{400}{4.44\times50\times350}=5.15\times10^{-3}\text{ Wb}$$
+        $$\boxed{B_m=\frac{\Phi_m}{A}=\frac{5.15\times10^{-3}}{50\times10^{-4}}=1.03\text{ T}}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">(ii) Voltage Induced in Secondary Winding</div>
+        $$\boxed{V_2=V_1\times\frac{N_2}{N_1}=400\times\frac{1050}{350}=400\times3=1200\text{ V}}$$
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q5b -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q5(b)</span>
+    <span class="q-title">Phasor Diagram of Single Phase Transformer at No Load</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>No-load condition:</strong> Secondary open. Primary draws small no-load current $I_0$ with two components:</p>
+      <ul>
+        <li><strong>$I_c$ (active/core loss component):</strong> in phase with $V_1$; supplies iron losses</li>
+        <li><strong>$I_m$ (magnetising component):</strong> 90° lagging $V_1$; establishes flux</li>
+      </ul>
+      <div class="fbox">
+        $$I_0=\sqrt{I_c^2+I_m^2} \qquad \cos\phi_0=\frac{I_c}{I_0}\approx0.1\text{ to }0.3$$
+        $$P_0=V_1\,I_0\cos\phi_0=\text{Core (iron) losses only}$$
+      </div>
+      <p><strong>Phasor Construction Steps:</strong></p>
+      <ol>
+        <li>Draw flux Φ horizontal (reference)</li>
+        <li>$E_1$ lags Φ by 90°; $E_2$ in phase with $E_1$</li>
+        <li>$V_1 = -E_1$ (applied voltage; 180° from $E_1$, leading Φ by 90°)</li>
+        <li>$I_m$ in phase with Φ; $I_c$ in phase with $V_1$</li>
+        <li>$I_0 = I_m + I_c$ (phasor sum); angle $\phi_0\approx80\text{–}85°$ lagging $V_1$</li>
+      </ol>
+      <div class="mnote">$E_1$ and $E_2$ are in phase (both lag Φ by 90°). Their ratio $E_1/E_2 = N_1/N_2$.</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q5c -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q5(c)</span>
+    <span class="q-title">Copper Saved in Autotransformer vs Two-Winding Transformer</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p>Two-winding copper ∝ $N_1I_1+N_2I_2$</p>
+      <p>Autotransformer copper ∝ $(N_1-N_2)I_1+N_2(I_2-I_1)$</p>
+      <div class="fbox">
+        $$\frac{Cu_{auto}}{Cu_{2W}}=\frac{(N_1-N_2)I_1+N_2(I_2-I_1)}{N_1I_1+N_2I_2}=1-\frac{N_2}{N_1}=1-\frac{1}{a}$$
+        $$\boxed{\text{Copper Saved}=\frac{1}{a}\times\text{Copper in Two-Winding Transformer}}$$
+      </div>
+      <div class="mnote">For turns ratio $a=2$: 50% copper saved. For $a=1.1$: ~91% copper saved. Most economical when ratio is close to unity.</div>
+    </div>
+  </div>
+</div>
+ 
+</div></div><!-- panel-inner, p0 -->
+ 
+<!-- ═══════════ PAPER II ═══════════ -->
+<div class="paper-panel" id="p1">
+<div class="panel-inner">
+ 
+<div class="paper-heading">
+  <div class="paper-badge">II</div>
+  <div class="paper-meta">
+    <h2>AC Circuits, Magnetic Circuits &amp; Motors</h2>
+    <p>Questions 3–5 · Attempt any two parts each · 2 × 5 = 10 marks</p>
+  </div>
+</div>
+ 
+<div class="sec-head"><span class="sec-sym">§</span>1 &nbsp; Question 3 — AC Circuit Analysis<span class="sec-badge">2 × 5 = 10 marks</span></div>
+ 
+<!-- Q3b AC -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q3(b)</span>
+    <span class="q-title">v=280 sin ωt, i=14.14 sin(ωt−π/6), f=50 Hz — RMS, Average, Power, Phasor</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(i)</span><span class="sub-title">RMS value of current</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <div class="fbox">$$I_{rms}=\frac{I_m}{\sqrt{2}}=\frac{14.14}{1.414}=\boxed{10\text{ A}}$$</div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(ii)</span><span class="sub-title">Average value of voltage</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <div class="fbox">$$V_{avg}=\frac{2V_m}{\pi}=\frac{2\times280}{\pi}=\boxed{178.25\text{ V}}$$</div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(iii)</span><span class="sub-title">Power consumed in circuit</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <div class="fbox">
+            $$\phi=\pi/6=30°,\quad V_{rms}=280/\sqrt{2}=197.99\text{ V}$$
+            $$P=V_{rms}\times I_{rms}\times\cos30°=197.99\times10\times0.866=\boxed{1714.5\text{ W}\approx1.715\text{ kW}}$$
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(iv)</span><span class="sub-title">Phasor diagram of current and voltage</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p>Draw <strong>V phasor</strong> at 0° (reference), magnitude 197.99 V. Draw <strong>I phasor</strong> at −30° (lagging), magnitude 10 A. Angle between them = 30°, with I lagging V → inductive (lagging) load.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q3c -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q3(c)</span>
+    <span class="q-title">Three Phase System: Necessity &amp; Power (Apparent, Active, Reactive, Leading/Lagging)</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(i)</span><span class="sub-title">Necessity &amp; advantages of three-phase system</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <ul>
+            <li>More economical — less conductor material for same power transmission</li>
+            <li>Three-phase motors are <strong>self-starting</strong>; single-phase are not</li>
+            <li>Power delivery is <strong>constant</strong>, not pulsating (smoother operation)</li>
+            <li>Higher efficiency and better power factor utilisation</li>
+            <li>Three-phase generators more economical per kVA</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(ii)</span><span class="sub-title">Power quantities</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <div class="fbox">
+            $$\textbf{Apparent Power }S = VI\text{ (kVA)}\quad\text{— total power delivered by source}$$
+            $$\textbf{Active Power }P = VI\cos\phi\text{ (kW)}\quad\text{— real power doing useful work}$$
+            $$\textbf{Reactive Power }Q = VI\sin\phi\text{ (kVAR)}\quad\text{— stored/returned by L and C}$$
+            $$S^2=P^2+Q^2 \qquad \text{Power triangle}$$
+          </div>
+          <p><strong>Leading pf:</strong> $I$ leads $V$ (capacitive load). <strong>Lagging pf:</strong> $I$ lags $V$ (inductive load).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<div class="sec-head"><span class="sec-sym">§</span>2 &nbsp; Question 4 — Magnetic Circuits &amp; Transformers<span class="sec-badge">2 × 5 = 10 marks</span></div>
+ 
+<!-- Q4a ring -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q4(a)</span>
+    <span class="q-title">Ferromagnetic Ring: ID=20cm, OD=24cm, t=4cm, N=600, I=2.5A, Φ=1.2×10⁻³ Wb</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <div class="fbox">
+        <div class="flbl">Geometric Setup</div>
+        $$r_{mean}=\tfrac{10+12}{2}=11\text{ cm}=0.11\text{ m},\quad l=2\pi\times0.11=0.6912\text{ m}$$
+        $$A=\text{width}\times\text{thickness}=0.02\times0.04=8\times10^{-4}\text{ m}^2$$
+        $$MMF=NI=600\times2.5=1500\text{ AT}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">(i) Magnetic Field Intensity H</div>
+        $$\boxed{H=\frac{MMF}{l}=\frac{1500}{0.6912}=2170\text{ A/m}}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">(ii) Reluctance</div>
+        $$\boxed{S=\frac{MMF}{\Phi}=\frac{1500}{1.2\times10^{-3}}=1.25\times10^6\text{ AT/Wb}}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">(iii) Permeability</div>
+        $$B=\Phi/A=1.5\text{ T},\quad \mu=B/H=6.91\times10^{-4}\text{ H/m}$$
+        $$\boxed{\mu_r=\mu/\mu_0=6.91\times10^{-4}/(4\pi\times10^{-7})\approx550}$$
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q4b autotransformer -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q4(b)</span>
+    <span class="q-title">Single Phase Auto-Transformer: Working, Copper Saving &amp; Applications</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Working:</strong> Single winding with a tap. The part $(N_1-N_2)$ is the series winding carrying $I_1$; the part $N_2$ is the common winding carrying $(I_2-I_1)$.</p>
+      <div class="fbox">
+        $$\frac{V_2}{V_1}=\frac{N_2}{N_1}=\frac{1}{a}$$
+      </div>
+      <p><strong>Copper Saving:</strong></p>
+      <div class="fbox">
+        $$\frac{Cu_{auto}}{Cu_{2W}}=1-\frac{1}{a} \implies \boxed{\text{Cu Saved}=\frac{1}{a}\times Cu_{2W}}$$
+      </div>
+      <p><strong>Applications:</strong> Induction motor auto-starters, voltage regulators, laboratory variacs, railway traction, lighting dimmer circuits</p>
+      <div class="mnote">Autotransformers are NOT electrically isolated — primary and secondary share a common conductor. This is a limitation for safety-critical applications.</div>
+    </div>
+  </div>
+</div>
+ 
+<div class="sec-head"><span class="sec-sym">§</span>3 &nbsp; Question 5 — Electric Motors<span class="sec-badge">2 × 5 = 10 marks</span></div>
+ 
+<!-- Q5a DC motor -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q5(a)</span>
+    <span class="q-title">Torque-Speed Characteristics &amp; Speed Control of Separately Excited DC Motor</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <div class="fbox">
+        $$T=K_a\Phi I_a \qquad E_b=K_a\Phi N \qquad V=E_b+I_aR_a$$
+        $$N=\frac{V-I_aR_a}{K_a\Phi} \quad\text{(speed drops linearly as torque/load increases)}$$
+      </div>
+      <p><strong>T-N Curve:</strong> Linear with negative slope. Stiff characteristic for separately excited motor — speed drops only slightly from no load to full load.</p>
+      <p style="margin-top:0.55rem"><strong>Speed Control Methods:</strong></p>
+      <ul>
+        <li><strong>Armature voltage control:</strong> Below base speed; smooth, efficient, preferred</li>
+        <li><strong>Field flux control (weakening):</strong> Above base speed; constant power mode</li>
+        <li><strong>Armature resistance:</strong> Speed reduction only; inefficient (power wasted in resistance)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q5b 3ph IM -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q5(b)</span>
+    <span class="q-title">3-Phase Induction Motor: Principle &amp; Torque-Slip Characteristics</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Principle of Operation:</strong></p>
+      <p>3-phase stator winding creates a <strong>Rotating Magnetic Field (RMF)</strong> at synchronous speed $N_s=120f/P$. RMF cuts rotor conductors → induces EMF (Faraday's law) → circulates rotor currents → interaction of rotor currents and RMF creates torque (Lenz's law — rotor tries to follow RMF).</p>
+      <div class="fbox">
+        $$\text{Slip: }s=\frac{N_s-N_r}{N_s} \qquad N_r=N_s(1-s)$$
+      </div>
+      <p><strong>Torque-Slip Characteristics:</strong></p>
+      <ul>
+        <li>$s=0$: T=0 (rotor at synchronous speed — no relative motion)</li>
+        <li>Low slip (stable zone): $T\propto s$ — normal operating range</li>
+        <li>$s=s_{max}$: $T=T_{max}$ (pull-out/breakdown torque)</li>
+        <li>$s>s_{max}$ (unstable): torque decreases with increasing slip</li>
+        <li>$s=1$ (standstill): starting torque</li>
+      </ul>
+      <div class="mnote">Motor runs stably on the falling (left) portion of the T-s curve where $0&lt;s&lt;s_{max}$, typically $s=0.02$ to $0.08$.</div>
+    </div>
+  </div>
+</div>
+ 
+</div></div><!-- panel-inner, p1 -->
+ 
+<!-- ═══════════ PAPER III ═══════════ -->
+<div class="paper-panel" id="p2">
+<div class="panel-inner">
+ 
+<div class="paper-heading">
+  <div class="paper-badge">III</div>
+  <div class="paper-meta">
+    <h2>Circuit Theory &amp; Network Analysis</h2>
+    <p>Q1: Short answer parts · Q2–Q3: Two parts each (2×5=10 marks)</p>
+  </div>
+</div>
+ 
+<div class="sec-head"><span class="sec-sym">§</span>1 &nbsp; Question 1 — Short Answer Parts<span class="sec-badge">3 × 2 marks each</span></div>
+ 
+<!-- Q1 multi -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q1(a–g)</span>
+    <span class="q-title">Circuit vs Network, Norton's, Active/Passive, Resonance, B-H Curve &amp; More</span>
+    <span class="q-marks">2 marks each</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(a)</span>
+        <span class="sub-title">Difference between a circuit and a network</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <table class="stbl">
+            <tr><th>Circuit</th><th>Network</th></tr>
+            <tr><td>Closed path through which current flows</td><td>Any interconnection of elements (open or closed)</td></tr>
+            <tr><td>Always a closed loop</td><td>May be open or closed</td></tr>
+            <tr><td>All circuits are networks</td><td>Not all networks are circuits</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(b)</span>
+        <span class="sub-title">Norton's Theorem</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p><strong>Statement:</strong> Any linear bilateral two-terminal network can be replaced by an equivalent current source $I_N$ in parallel with resistance $R_N$, where:</p>
+          <div class="fbox">
+            $$I_N=\text{Short-circuit current at A-B} \qquad R_N=R_{th}=\text{Thevenin resistance}$$
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(c)</span>
+        <span class="sub-title">Active/Passive &amp; Unilateral/Bilateral Elements</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <table class="stbl">
+            <tr><th>Element Type</th><th>Definition</th><th>Examples</th></tr>
+            <tr><td><strong class="cr">Active</strong></td><td>Delivers/supplies energy</td><td>Sources, batteries, generators</td></tr>
+            <tr><td><strong class="tl">Passive</strong></td><td>Absorbs or stores energy</td><td>R, L, C</td></tr>
+            <tr><td><strong class="cr">Unilateral</strong></td><td>Conducts in one direction only</td><td>Diode, transistor</td></tr>
+            <tr><td><strong class="tl">Bilateral</strong></td><td>Conducts equally both directions</td><td>R, L, C, wires</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(d)</span>
+        <span class="sub-title">Impedance &amp; Current vs Frequency in Parallel Resonance</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p>At resonance $f_0$: Impedance is <strong>maximum</strong> (dynamic resistance). Supply current is <strong>minimum</strong>. The circuit acts as a <em>rejector</em> — it rejects signals at resonant frequency.</p>
+          <ul>
+            <li>Below $f_0$: circuit is inductive ($X_L > X_C$)</li>
+            <li>Above $f_0$: circuit is capacitive ($X_C > X_L$)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(e)</span>
+        <span class="sub-title">Analogy between Electric &amp; Magnetic Circuits</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p>EMF ↔ MMF; Current I ↔ Flux Φ; Resistance R ↔ Reluctance S; Conductivity σ ↔ Permeability μ; Ohm's Law $I=V/R$ ↔ $\Phi=MMF/S$</p>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(f)</span>
+        <span class="sub-title">B-H Curve of Magnetic Material</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p>Shows relationship between flux density B (T) and magnetising field intensity H (A/m). Key points:</p>
+          <ul>
+            <li><strong>Initial magnetisation:</strong> B increases steeply with H, then reaches saturation</li>
+            <li><strong>Residual flux $B_r$:</strong> Remaining B when H reduced to zero (remanence)</li>
+            <li><strong>Coercive force $H_c$:</strong> Reverse H needed to reduce B to zero</li>
+            <li><strong>Hysteresis loss</strong> = area enclosed by B-H loop (J/m³/cycle)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(g)</span>
+        <span class="sub-title">Why Single-Phase Induction Motor Does Not Develop Starting Torque</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p>A single-phase winding creates a <strong>pulsating</strong> (not rotating) magnetic field. By the <em>double revolving field theory</em>, this resolves into two equal fields rotating in opposite directions at $N_s$. At standstill ($s=1$), both produce equal and opposite torques → <strong>net starting torque = zero</strong>.</p>
+          <div class="mnote">Auxiliary starting winding (split-phase, capacitor, shaded pole) is used to create the initial torque.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<div class="sec-head"><span class="sec-sym">§</span>2 &nbsp; Question 2 — Thevenin's Theorem &amp; Conversions<span class="sec-badge">2 × 5 = 10 marks</span></div>
+ 
+<!-- Q2b Thevenin -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q2(b)</span>
+    <span class="q-title">Thevenin's Theorem: 48V, 12kΩ, 8kΩ, 4kΩ — Find V_th &amp; R_th Across A-B (Fig.2)</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <p><strong>Thevenin's Theorem:</strong> Any linear two-terminal network = $V_{th}$ source in series with $R_{th}$.</p>
+      <div class="fbox">
+        <div class="flbl">Step 1 — Find V_th (Remove 5kΩ; open-circuit AB)</div>
+        $$I=\frac{48}{12k+4k}=\frac{48}{16000}=3\text{ mA}$$
+        $$V_M=I\times4k=3\times10^{-3}\times4000=12\text{ V}$$
+        $$\text{No current through 8k}\Omega\text{ (AB open)}\implies V_A=V_M$$
+        $$\boxed{V_{th}=12\text{ V}}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">Step 2 — Find R_th (Short 48V source; look from AB)</div>
+        $$R_{th}=8k+(12k\|4k)=8k+\frac{12k\times4k}{12k+4k}=8k+3k$$
+        $$\boxed{R_{th}=11\text{ k}\Omega}$$
+      </div>
+      <div class="mnote">Thevenin equivalent: 12 V in series with 11 kΩ. Current through 5kΩ load: $I_L = 12/(11k+5k) = 0.75\text{ mA}$. Voltage across load: $V_L = 0.75\times5 = 3.75\text{ V}$.</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Q2c superposition + delta-star -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q2(c)</span>
+    <span class="q-title">Superposition Theorem &amp; Delta-to-Star: 25Ω, 30Ω, 35Ω</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(i)</span>
+        <span class="sub-title">Superposition Theorem</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <p>In a linear bilateral network with multiple independent sources, the response in any element is the algebraic sum of individual contributions from each source acting alone (deactivate others: V-sources → short, I-sources → open).</p>
+        </div>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-hdr" onclick="toggleSub(this)">
+        <span class="sub-tog">▶</span><span class="sub-lbl">(ii)</span>
+        <span class="sub-title">Delta to Star Conversion: R_AB=25Ω, R_BC=30Ω, R_CA=35Ω</span>
+      </div>
+      <div class="sub-body">
+        <div class="abox">
+          <div class="fbox">
+            $$\Sigma R_\Delta=25+30+35=90\,\Omega$$
+            $$R_A=\frac{R_{AB}\times R_{CA}}{\Sigma R}=\frac{25\times35}{90}=\boxed{9.72\,\Omega}$$
+            $$R_B=\frac{R_{AB}\times R_{BC}}{\Sigma R}=\frac{25\times30}{90}=\boxed{8.33\,\Omega}$$
+            $$R_C=\frac{R_{BC}\times R_{CA}}{\Sigma R}=\frac{30\times35}{90}=\boxed{11.67\,\Omega}$$
+          </div>
+          <div class="mnote">Check: $R_A+R_B+R_C=29.72\,\Omega$. Star resistances are individually smaller than any delta branch resistance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<div class="sec-head"><span class="sec-sym">§</span>3 &nbsp; Question 3 — AC Waveform Analysis<span class="sec-badge">2 × 5 = 10 marks</span></div>
+ 
+<!-- Q3a -->
+<div class="q-card">
+  <div class="hp t"></div><div class="hp m"></div><div class="hp b"></div>
+  <div class="q-hdr" onclick="toggleQ(this)">
+    <span class="q-num">Q3(a)</span>
+    <span class="q-title">v = 141.4 sin 314t — Frequency, RMS, Average, Instantaneous at 5ms, Time to 50V</span>
+    <span class="q-marks">5 marks</span>
+    <span class="q-tog">▶</span>
+  </div>
+  <div class="q-body">
+    <div class="abox">
+      <div class="fbox">
+        <div class="flbl">(i) Frequency</div>
+        $$\omega=314\text{ rad/s}\implies f=\frac{\omega}{2\pi}=\frac{314}{2\pi}=\boxed{50\text{ Hz}}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">(ii) RMS Value</div>
+        $$V_{rms}=\frac{V_m}{\sqrt{2}}=\frac{141.4}{1.414}=\boxed{100\text{ V}}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">(iii) Average Value</div>
+        $$V_{avg}=\frac{2V_m}{\pi}=\frac{2\times141.4}{3.1416}=\boxed{90.03\text{ V}}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">(iv) Instantaneous value at t = 5 ms</div>
+        $$v=141.4\sin(314\times0.005)=141.4\sin(1.571)=141.4\times1=\boxed{141.4\text{ V (= peak!)}}$$
+      </div>
+      <div class="fbox">
+        <div class="flbl">(v) Time for voltage to reach 50 V (first crossing)</div>
+        $$50=141.4\sin(314t)\implies\sin(314t)=0.3536\implies314t=0.3614\text{ rad}$$
+        $$\boxed{t=\frac{0.3614}{314}=1.15\times10^{-3}\text{ s}=1.15\text{ ms}}$$
+      </div>
+      <div class="mnote">At $t=5$ ms: $314\times0.005=1.571=\pi/2$ rad = exactly T/4 (quarter period), so $v=V_m$ — the peak value.</div>
+    </div>
+  </div>
+</div>
+ 
+</div></div><!-- panel-inner, p2 -->
+ 
+</div><!-- main-wrap -->
+ 
+<footer class="site-footer">
+  <hr>
+  ✦ &nbsp; BEE110 · Basic Electrical Engineering · Complete Solutions Compendium &nbsp; ✦<br>
+  <span style="font-size:0.73rem;letter-spacing:0.12em;">Year I · Semester I · Even Semester 2025–26 · Max Marks: 50</span>
+</footer>
+ 
+<script>
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  document.querySelectorAll('.paper-panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function toggleQ(hdr) {
+  var body = hdr.nextElementSibling;
+  var tog = hdr.querySelector('.q-tog');
+  var open = body.classList.toggle('open');
+  tog.classList.toggle('open', open);
+  if (open && window.MathJax) MathJax.typesetPromise([body]);
+}
+function toggleSub(hdr) {
+  var body = hdr.nextElementSibling;
+  var tog = hdr.querySelector('.sub-tog');
+  var open = body.classList.toggle('open');
+  tog.classList.toggle('open', open);
+  if (open && window.MathJax) MathJax.typesetPromise([body]);
+}
+window.addEventListener('load', function() {
+  if (window.MathJax) MathJax.typesetPromise();
+});
+</script>
+</body>
+</html>
